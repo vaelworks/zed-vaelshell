@@ -14,3 +14,7 @@ extensions = ["vsh", "vshm"]
 [language_servers.vaelshell-lsp]
 name = "VaelShell Language Server"
 languages = ["vaelshell"]
+
+[grammars.vaelshell]
+repository = "https://github.com/vaelworks/tree-sitter-vaelshell"
+rev = "3860f06c699d2eafa66b967ecfacea210a6c7c4a"
