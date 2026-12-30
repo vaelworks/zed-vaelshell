@@ -6,6 +6,7 @@ Syntax highlighting and LSP support for VaelShell (`.vsh`, `.vshm`) in [Zed](htt
 
 - `extension.toml` — Zed extension manifest registering the `vaelshell` language and the `vaelshell-lsp` language server.
 - `languages/vaelshell/config.toml` — language configuration: `vsh`/`vshm` path suffixes, the `^#!.*\bvsh\b` first-line (shebang) pattern, `// ` line comments, brackets, and autoclose rules.
+- `Cargo.toml` / `src/lib.rs` — Rust/WASM (`wasm32-wasip2`, `zed_extension_api` 0.7) LSP adapter: the extension looks up `vsh` on `PATH` via the worktree and starts `vsh lsp` with the worktree's shell environment, so no manual `lsp.vaelshell-lsp.binary` setting is needed when `vsh` is on `PATH` (the setting below remains an override).
 
 ## Prerequisites
 
@@ -30,7 +31,7 @@ Then run `zed: install dev extension` (via the command palette / Extensions pane
 
 ## Wire up `vsh lsp` in Zed settings
 
-Add the `vaelshell-lsp` language server to your Zed `settings.json` (keybinding: `cmd+,` / gear icon → Open Settings, or edit `~/.config/zed/settings.json`):
+With the Rust/WASM adapter installed and `vsh` on `PATH`, no settings are needed. To override the binary path, add the `vaelshell-lsp` language server to your Zed `settings.json` (keybinding: `cmd+,` / gear icon → Open Settings, or edit `~/.config/zed/settings.json`):
 
 ```json
 {
@@ -64,3 +65,12 @@ If your Zed version uses the older `language_servers` settings shape, use the eq
 ```
 
 Either way the server started is always `vsh lsp`, providing diagnostics, completion, hover, and document symbols for `.vsh`/`.vshm` files.
+
+## Building / publishing
+
+```sh
+rustup target add wasm32-wasip2
+cargo check --target wasm32-wasip2 --locked
+```
+
+CI (`.github/workflows/ci.yml`) runs the same check. `Cargo.lock` is committed, as in `zed-industries/extensions`. To publish, submit this repo as a new extension PR to [zed-industries/extensions](https://github.com/zed-industries/extensions) following its extension guidelines (the grammar `rev` in `extension.toml` must stay pinned to a commit of [tree-sitter-vaelshell](https://github.com/vaelworks/tree-sitter-vaelshell)).

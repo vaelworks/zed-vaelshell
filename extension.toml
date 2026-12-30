@@ -17,4 +17,4 @@ languages = ["vaelshell"]
 
 [grammars.vaelshell]
 repository = "https://github.com/vaelworks/tree-sitter-vaelshell"
-rev = "3860f06c699d2eafa66b967ecfacea210a6c7c4a"
+rev = "11a228b23c3a4049ec332619b968203af76092ec"

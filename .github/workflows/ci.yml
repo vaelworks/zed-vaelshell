@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-wasm:
+    name: cargo check (wasm32-wasip2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install Rust (stable, wasm32-wasip2)
+        # stable
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: stable
+          targets: wasm32-wasip2
+      - name: Check WASM target
+        run: cargo check --target wasm32-wasip2 --locked
