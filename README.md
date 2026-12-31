@@ -1,11 +1,11 @@
 # VaelShell (`vsh`) for Zed
 
-Syntax highlighting and LSP support for VaelShell (`.vsh`, `.vshm`) in [Zed](https://zed.dev).
+Syntax highlighting and LSP support for VaelShell (`.vsh`, `.vash`, `.vshm`) in [Zed](https://zed.dev).
 
 ## Contents
 
 - `extension.toml` — Zed extension manifest registering the `vaelshell` language and the `vaelshell-lsp` language server.
-- `languages/vaelshell/config.toml` — language configuration: `vsh`/`vshm` path suffixes, the `^#!.*\bvsh\b` first-line (shebang) pattern, `// ` line comments, brackets, and autoclose rules.
+- `languages/vaelshell/config.toml` — language configuration: `vsh`/`vash`/`vshm` path suffixes, the `^#!.*\bvsh\b` first-line (shebang) pattern, `// ` line comments, brackets, and autoclose rules.
 - `Cargo.toml` / `src/lib.rs` — Rust/WASM (`wasm32-wasip2`, `zed_extension_api` 0.7) LSP adapter: the extension looks up `vsh` on `PATH` via the worktree and starts `vsh lsp` with the worktree's shell environment, so no manual `lsp.vaelshell-lsp.binary` setting is needed when `vsh` is on `PATH` (the setting below remains an override).
 
 ## Prerequisites
@@ -27,7 +27,7 @@ mkdir -p ~/.local/share/zed/extensions/dev
 ln -s "$PWD/editors/zed" ~/.local/share/zed/extensions/dev/vaelshell
 ```
 
-Then run `zed: install dev extension` (via the command palette / Extensions panel → "Install Dev Extension") and select the `editors/zed` directory. Restart Zed and open a `.vsh` or `.vshm` file to verify highlighting.
+Then run `zed: install dev extension` (via the command palette / Extensions panel → "Install Dev Extension") and select the `editors/zed` directory. Restart Zed and open a `.vsh`, `.vash`, or `.vshm` file to verify highlighting.
 
 ## Wire up `vsh lsp` in Zed settings
 
@@ -64,7 +64,7 @@ If your Zed version uses the older `language_servers` settings shape, use the eq
 }
 ```
 
-Either way the server started is always `vsh lsp`, providing diagnostics, completion, hover, and document symbols for `.vsh`/`.vshm` files.
+Either way the server started is always `vsh lsp`, providing diagnostics, completion, hover, and document symbols for `.vsh`/`.vash`/`.vshm` files.
 
 ## Building / publishing
 

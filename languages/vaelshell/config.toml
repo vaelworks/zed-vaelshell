@@ -1,6 +1,6 @@
 name = "vaelshell"
 grammar = "vaelshell"
-path_suffixes = ["vsh", "vshm"]
+path_suffixes = ["vsh", "vash", "vshm"]
 first_line_pattern = "^#!.*\\bvsh\\b"
 line_comments = ["// "]
 block_comment = ["/*", "*/"]

@@ -3,13 +3,13 @@ name = "VaelShell"
 version = "0.1.0"
 schema_version = 1
 authors = ["vaelworks"]
-description = "VaelShell (.vsh, .vshm) syntax highlighting and LSP support for Zed."
+description = "VaelShell (.vsh, .vash, .vshm) syntax highlighting and LSP support for Zed."
 repository = "https://github.com/vaelworks/zed-vaelshell"
 
 [languages.vaelshell]
 name = "vaelshell"
 path = "languages/vaelshell/config.toml"
-extensions = ["vsh", "vshm"]
+extensions = ["vsh", "vash", "vshm"]
 
 [language_servers.vaelshell-lsp]
 name = "VaelShell Language Server"
